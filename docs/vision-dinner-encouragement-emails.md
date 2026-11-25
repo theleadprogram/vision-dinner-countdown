@@ -584,7 +584,7 @@ Thank you for leading a table on Saturday night.
 
 None of that happens without Table Leaders. Every guest in the room was there because someone like you invited them personally.
 
-In the next few days, you may hear from your guests. If they ask how to follow up or give, they can call us at 1-866-LEADCMA. If someone at your table would make a great Table Leader next year, please tell us. That is how this dinner multiplies.
+In the next few days, you may hear from your guests. If they ask how to follow up or give, they can call us at 1-877-LEADCMA. If someone at your table would make a great Table Leader next year, please tell us. That is how this dinner multiplies.
 
 With deep thanks,
 Clint Bieri

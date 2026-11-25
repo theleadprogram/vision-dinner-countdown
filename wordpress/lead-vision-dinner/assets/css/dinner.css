@@ -396,3 +396,25 @@ body:has(.lvd-page) { overflow-x: clip; }
 	.lvd .lvd-h2--44 { font-size: 34px; }
 	.lvd .lvd-meter__count > span:first-child { font-size: 52px; }
 }
+
+/* ------------------------------------------------------------------
+   LEAD Africa full page (templates/africa-page.php, 1.7.0).
+   No theme header or footer: the page opens on the dinner itself and
+   closes on a LEAD Africa footer.
+   ------------------------------------------------------------------ */
+body.lvd-africa-page { margin: 0; padding: 0; background: #F4F4F4; }
+body.lvd-africa-page .lvd-page { left: auto; transform: none; width: 100% !important; }
+.lvd-africa-page__content > :first-child { margin-top: 0 !important; }
+
+.lvd-footer { background: #111; color: rgba(255, 255, 255, .78); font-size: 14px; }
+.lvd-footer__inner { max-width: 1200px; margin: 0 auto; padding: 40px 24px 28px; display: grid; gap: 20px 40px; grid-template-columns: auto 1fr auto; align-items: center; }
+.lvd-footer__brand img { display: block; width: 160px; height: auto; }
+.lvd-footer__links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.lvd-footer a { color: #fff; text-decoration: none; font-weight: 700; }
+.lvd-footer a:hover, .lvd-footer a:focus-visible { color: var(--sand); text-decoration: underline; }
+.lvd-footer__contact { display: grid; gap: 4px; text-align: right; }
+.lvd-footer__fine { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 18px; font-size: 12px; color: rgba(255, 255, 255, .6); }
+@media (max-width: 760px) {
+	.lvd-footer__inner { grid-template-columns: 1fr; padding: 32px 20px 24px; }
+	.lvd-footer__contact { text-align: left; }
+}

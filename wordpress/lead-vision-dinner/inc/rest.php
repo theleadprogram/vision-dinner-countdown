@@ -217,7 +217,7 @@ function respond( callable $handler ) {
  * @throws Rate_Limit_Exception When over budget.
  */
 function limit( $bucket, $max, $window ) {
-	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+	$ip  = \LEAD\VisionDinner\RequestIp\client_ip();
 	$key = 'lead_vd_rl_' . $bucket . '_' . md5( $ip . wp_salt( 'nonce' ) );
 	$hit = (int) get_transient( $key );
 

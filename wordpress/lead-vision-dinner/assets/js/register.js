@@ -271,8 +271,8 @@
 			if (res.ok) return showDone(v, res.data);
 			if (res.status === 422 && res.data.errors) return L.showErrors(form, res.data.errors);
 			banner.textContent = res.status === 429
-				? 'That\'s a lot of registrations from one place. Please wait a little and try again, or call 1-866-LEADCMA.'
-				: 'Something went wrong. Please try again, or call 1-866-LEADCMA.';
+				? 'That\'s a lot of registrations from one place. Please wait a little and try again, or call 1-877-LEADCMA.'
+				: 'Something went wrong. Please try again, or call 1-877-LEADCMA.';
 			banner.hidden = false;
 			banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		});

@@ -51,7 +51,7 @@ class Registry {
 	const LEADERS_CACHE  = 'lead_vd_leaders';
 
 	/** Shown when a guest has no email of their own. */
-	const OWN_EMAIL = 'Each guest needs their own email for their confirmation and reminders. If your guest doesn\'t have one, call 1-866-LEADCMA and we\'ll register them.';
+	const OWN_EMAIL = 'Each guest needs their own email for their confirmation and reminders. If your guest doesn\'t have one, call 1-877-LEADCMA and we\'ll register them.';
 
 	/** Shown when an email is already someone else's. */
 	const EMAIL_TAKEN = 'That email belongs to someone else.';

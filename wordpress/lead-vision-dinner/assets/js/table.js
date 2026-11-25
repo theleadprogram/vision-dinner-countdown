@@ -30,7 +30,7 @@
 			showLost(res.status === 403);
 			if (res.status !== 403) {
 				lost.querySelector('[data-lost-title]').textContent = 'We couldn\'t load your table.';
-				lost.querySelector('[data-lost-body]').textContent = 'Please refresh in a moment, or call 1-866-LEADCMA. You can also have your link emailed to you again.';
+				lost.querySelector('[data-lost-body]').textContent = 'Please refresh in a moment, or call 1-877-LEADCMA. You can also have your link emailed to you again.';
 			}
 		});
 	}
@@ -59,7 +59,7 @@
 			var sent = lostForm.querySelector('[data-lost-sent]');
 			sent.textContent = res.ok
 				? 'If that email belongs to a Table Leader, your link is on its way. Check your inbox in a few minutes.'
-				: (res.status === 429 ? 'Please wait a little before trying again, or call 1-866-LEADCMA.' : 'Something went wrong. Please try again, or call 1-866-LEADCMA.');
+				: (res.status === 429 ? 'Please wait a little before trying again, or call 1-877-LEADCMA.' : 'Something went wrong. Please try again, or call 1-877-LEADCMA.');
 			sent.hidden = false;
 		});
 	});
@@ -198,8 +198,8 @@
 			if (res.status === 422 && res.data.errors) return L.showErrors(form, res.data.errors);
 			if (res.status === 403) return showLost(true);
 			banner.textContent = res.status === 429
-				? 'That\'s a lot of changes at once. Please wait a little and try again, or call 1-866-LEADCMA.'
-				: 'Something went wrong. Please try again, or call 1-866-LEADCMA.';
+				? 'That\'s a lot of changes at once. Please wait a little and try again, or call 1-877-LEADCMA.'
+				: 'Something went wrong. Please try again, or call 1-877-LEADCMA.';
 			banner.hidden = false;
 			banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
 		});

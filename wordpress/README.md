@@ -27,6 +27,34 @@ It follows the same pattern as the LEAD Learn forms (`theleadprogram/lead-monday
 7. **Make the live-call Register links:** Settings → Vision Dinner → **Make Register links for new prospects**. Click it again whenever you add people to the recruiting board.
 8. **Connect Gmail to the email automations** (once, see "Emails").
 
+## Version 1.7.0: LEAD Africa pages and the move off leadcma.org
+
+**LEAD Africa only.** Both dinner pages now use the plugin's own full-page template (`templates/africa-page.php`), so the site theme's header and footer no longer appear. The registration page opens on the giraffe photo with the LEAD Africa logo. The private guest page keeps its LEAD Africa top bar, now with the phone number. Both end with a LEAD Africa footer: links to LEAD Africa, Give and leadcma.org, the phone number and the mailing address. `wp_head()` and `wp_footer()` still run, so analytics and the admin bar keep working. To get the theme's header and footer back: `add_filter( 'lead_vd_africa_page', '__return_false' );`. The private guest page is marked noindex.
+
+**Phone number:** 1-877-LEADCMA (532-3262) everywhere on the pages. The Monday email automations hold their own text; check them for the old 1-866 number.
+
+**Ready for the pass-through.** When leadcma.org moves to Cloudflare Pages and WordPress moves to give.leadcma.org, leadcma.org passes these paths through to WordPress behind the scenes:
+
+| Path | Why |
+|---|---|
+| `/dinner/*` | The two pages |
+| `/wp-json/lead-dinner/*` | The page's API calls |
+| `/wp-content/plugins/lead-vision-dinner/*` | CSS, JavaScript, fonts and images |
+
+The plugin prints same-site paths for its CSS, JavaScript, images and API (`/wp-json/…`, `/wp-content/…`), so the page works under either address. Fonts and API calls would be blocked if they came from another site.
+
+**Rate limits count the real visitor.** Behind a pass-through every request comes from a Cloudflare address. The plugin now trusts, in order:
+
+1. `X-LEAD-Client-IP`, only when `X-LEAD-Proxy-Key` matches `LEAD_VD_PROXY_KEY` (at least 16 characters) in `wp-config.php`. The pass-through sends both headers.
+2. `CF-Connecting-IP`, only when the request comes from a Cloudflare address.
+3. Otherwise the connecting address, as before.
+
+```php
+define( 'LEAD_VD_PROXY_KEY', 'a-long-random-secret' ); // the same value as the pass-through's secret
+```
+
+**Links keep the leadcma.org address.** The Registration page and Private guest page settings now default to `https://www.leadcma.org/dinner/` and `https://www.leadcma.org/dinner/table/`, so new private links and live-call Register links never show give.leadcma.org. Links already sent keep working.
+
 ## Monday.com boards
 
 All five boards (Guests, Table Leaders, Recruiting, Countdown, Logbook) are in the CRM workspace **Fundraising › Vision Dinner – March 2027**. Their IDs are in `dinners/2027-03.json` under `monday.boards`; moving a board doesn't change its ID, so the website keeps working through moves.
@@ -57,7 +85,7 @@ How a seat is counted: a seat is anyone connected to the Table Leader whose Stat
 
 See `docs/vision-dinner-data-model-decisions.md` for the decisions behind this.
 
-**Every person has their own email**: the registrant, a +1, and a guest a Table Leader adds. A +1 can't use the registrant's email, and an email already registered for this dinner by someone with a different first name is refused ("That email belongs to someone else."). Someone without an email is told to call 1-866-LEADCMA.
+**Every person has their own email**: the registrant, a +1, and a guest a Table Leader adds. A +1 can't use the registrant's email, and an email already registered for this dinner by someone with a different first name is refused ("That email belongs to someone else."). Someone without an email is told to call 1-877-LEADCMA.
 
 Each registrant is linked automatically, through the dinner boards' **Contact** column, to their All Contacts record, matched by email:
 

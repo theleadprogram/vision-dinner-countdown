@@ -61,8 +61,8 @@ function fields() {
 		'links'       => array(
 			'title'  => 'Pages',
 			'fields' => array(
-				'register_page_url' => array( 'Registration page', 'The page holding [lead_vision_dinner]. Live-call Register links on the recruiting board point here.', 'url', '/dinner/' ),
-				'table_page_url'    => array( 'Private guest page', 'The page holding [lead_vision_dinner_table]. Table Leaders\' private links point here.', 'url', '/dinner/table/' ),
+				'register_page_url' => array( 'Registration page', 'The page holding [lead_vision_dinner]. Live-call Register links on the recruiting board point here. Keep the leadcma.org address even if WordPress moves to another host.', 'url', 'https://www.leadcma.org/dinner/' ),
+				'table_page_url'    => array( 'Private guest page', 'The page holding [lead_vision_dinner_table]. Table Leaders\' private links point here. Keep the leadcma.org address even if WordPress moves to another host.', 'url', 'https://www.leadcma.org/dinner/table/' ),
 			),
 		),
 	);

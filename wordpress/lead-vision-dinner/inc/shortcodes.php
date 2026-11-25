@@ -71,10 +71,26 @@ function enqueue( $script ) {
 		'lead-vd-common',
 		'LEAD_VD',
 		array(
-			'api'       => esc_url_raw( rest_url( 'lead-dinner/v1/' ) ),
+			'api'       => esc_url_raw( wp_make_link_relative( rest_url( 'lead-dinner/v1/' ) ) ),
 			'tablePage' => esc_url_raw( Settings\get( 'table_page_url' ) ),
 			'dinner'    => facts(),
 		)
+	);
+}
+
+/**
+ * WordPress turns enqueued paths back into full https://host/… addresses.
+ * Keep the plugin's own CSS and JS on same-site paths, so the fonts load
+ * when leadcma.org/dinner is passed through to another host.
+ */
+foreach ( array( 'style_loader_src', 'script_loader_src' ) as $lead_vd_hook ) {
+	add_filter(
+		$lead_vd_hook,
+		function ( $src, $handle ) {
+			return 0 === strpos( (string) $handle, 'lead-vd' ) ? wp_make_link_relative( $src ) : $src;
+		},
+		10,
+		2
 	);
 }
 
@@ -193,7 +209,7 @@ function register_form() {
 	ob_start();
 	?>
 	<form class="lvd-form" data-form novalidate>
-		<div class="lvd-banner" data-banner role="alert" hidden>Something went wrong. Please try again, or call 1-866-LEADCMA.</div>
+		<div class="lvd-banner" data-banner role="alert" hidden>Something went wrong. Please try again, or call 1-877-LEADCMA.</div>
 		<div class="lvd-card lvd-card--redtop" data-live role="status" hidden></div>
 
 		<header class="lvd-stack lvd-stack--10">
@@ -365,8 +381,8 @@ function table_page() {
 	?>
 	<div class="lvd lvd-page lvd-tablepage" data-lvd-table>
 		<div class="lvd-topbar">
-			<img src="<?php echo esc_url( $img . 'lead-africa-black-red.png' ); ?>" alt="LEAD Africa" class="lvd-topbar__logo">
-			<div class="lvd-topbar__meta">Vision Dinner · <?php echo esc_html( $f['dateLong'] ); ?></div>
+			<a href="https://www.leadcma.org/africa/"><img src="<?php echo esc_url( $img . 'lead-africa-black-red.png' ); ?>" alt="LEAD Africa" class="lvd-topbar__logo"></a>
+			<div class="lvd-topbar__meta">Vision Dinner · <?php echo esc_html( $f['dateLong'] ); ?> · Questions? <a href="tel:+18775323262">1-877-LEADCMA</a></div>
 		</div>
 
 		<div class="lvd-table-body">
@@ -394,7 +410,7 @@ function table_page() {
 						<p class="lvd-sub lvd-sub--16">Register each guest the day they say yes. Each one gets their own confirmation and reminders.</p>
 					</div>
 
-					<div class="lvd-banner" data-banner role="alert" hidden>Something went wrong. Please try again, or call 1-866-LEADCMA.</div>
+					<div class="lvd-banner" data-banner role="alert" hidden>Something went wrong. Please try again, or call 1-877-LEADCMA.</div>
 
 					<form class="lvd-card lvd-card--white lvd-stack lvd-stack--18" data-add novalidate>
 						<div class="lvd-h3 lvd-h3--20">Add a guest</div>
@@ -408,7 +424,7 @@ function table_page() {
 							echo field( 'access', 'Accessibility needs', array( 'placeholder' => 'e.g. wheelchair access', 'optional' => true ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 							?>
 						</div>
-						<div class="lvd-small">Every guest needs their own email for their confirmation and reminders. If a guest doesn't have one, call 1-866-LEADCMA and we'll register them.</div>
+						<div class="lvd-small">Every guest needs their own email for their confirmation and reminders. If a guest doesn't have one, call 1-877-LEADCMA and we'll register them.</div>
 						<div class="lvd-row">
 							<button type="submit" class="lvd-btn lvd-btn--primary lvd-btn--lg" data-submit>Add guest to my table</button>
 							<span class="lvd-note" data-added role="status" hidden></span>
@@ -444,7 +460,7 @@ function table_page() {
 								<?php if ( '' !== $email ) : ?><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a><?php endif; ?>
 							</div>
 						<?php else : ?>
-							<div class="lvd-muted">Call 1-866-LEADCMA.</div>
+							<div class="lvd-muted">Call 1-877-LEADCMA.</div>
 						<?php endif; ?>
 						<div class="lvd-muted lvd-help__note">Changes or cancellations? Tell your coordinator right away so seats can be shared.</div>
 					</div>
