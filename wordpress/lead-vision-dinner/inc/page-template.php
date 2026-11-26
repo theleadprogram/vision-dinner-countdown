@@ -22,6 +22,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 const SHORTCODES = array( 'lead_vision_dinner', 'lead_vision_dinner_table' );
 
 /**
+ * True when the content holds the shortcode, even nested inside page-builder rows.
+ *
+ * has_shortcode() only looks inside shortcodes that are already registered, and
+ * WPBakery (Salient) registers its [vc_row] and [vc_column] late, so a dinner
+ * shortcode inside them isn't found that way. The pattern needs a space, "]" or
+ * "/" after the name, so [lead_vision_dinner] doesn't match [lead_vision_dinner_table].
+ *
+ * @param string $content Post content.
+ * @param string $tag     Shortcode name.
+ * @return bool
+ */
+function contains_shortcode( $content, $tag ) {
+	$content = (string) $content;
+	if ( has_shortcode( $content, $tag ) ) {
+		return true;
+	}
+	return 1 === preg_match( '/\[' . preg_quote( $tag, '/' ) . '[\s\]\/]/', $content );
+}
+
+/**
  * True when the current request is a dinner page.
  *
  * @return bool
@@ -35,7 +55,7 @@ function is_dinner_page() {
 		return false;
 	}
 	foreach ( SHORTCODES as $tag ) {
-		if ( has_shortcode( (string) $post->post_content, $tag ) ) {
+		if ( contains_shortcode( $post->post_content, $tag ) ) {
 			return true;
 		}
 	}
@@ -60,7 +80,7 @@ add_filter(
 	'wp_robots',
 	function ( $robots ) {
 		$post = is_singular() ? get_post() : null;
-		if ( $post && has_shortcode( (string) $post->post_content, 'lead_vision_dinner_table' ) ) {
+		if ( $post && contains_shortcode( $post->post_content, 'lead_vision_dinner_table' ) ) {
 			$robots['noindex']  = true;
 			$robots['nofollow'] = true;
 		}
