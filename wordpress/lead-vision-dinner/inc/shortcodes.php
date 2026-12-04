@@ -120,7 +120,7 @@ function field( $name, $label, array $opts = array() ) {
 	?>
 	<div class="lvd-field<?php echo $opts['span'] ? ' lvd-field--span2' : ''; ?>">
 		<label class="lvd-label" for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?><?php if ( $opts['optional'] ) : ?> <span class="lvd-opt">(optional)</span><?php endif; ?></label>
-		<input class="lvd-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" type="<?php echo esc_attr( $opts['type'] ); ?>" placeholder="<?php echo esc_attr( $opts['placeholder'] ); ?>" autocomplete="<?php echo esc_attr( $opts['autocomplete'] ); ?>"<?php echo $opts['inputmode'] ? ' inputmode="' . esc_attr( $opts['inputmode'] ) . '"' : ''; ?>>
+		<input class="lvd-input" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>" type="<?php echo esc_attr( $opts['type'] ); ?>" placeholder="<?php echo esc_attr( $opts['placeholder'] ); ?>" autocomplete="<?php echo esc_attr( $opts['autocomplete'] ); ?>"<?php echo $opts['optional'] ? '' : ' aria-required="true"'; ?><?php echo $opts['inputmode'] ? ' inputmode="' . esc_attr( $opts['inputmode'] ) . '"' : ''; ?>>
 		<div class="lvd-error" data-error-for="<?php echo esc_attr( $name ); ?>" hidden></div>
 	</div>
 	<?php
@@ -148,6 +148,7 @@ function register_page() {
 						<img class="lvd-hero__img" src="<?php echo esc_url( $img . 'giraffe-1600.jpg' ); ?>" alt="">
 						<div class="lvd-hero__shade"></div>
 						<img class="lvd-hero__logo" src="<?php echo esc_url( $img . 'lead-africa-white-red.png' ); ?>" alt="LEAD Africa">
+						<a class="lvd-hero__home" href="https://www.leadcma.org/">The LEAD Program <span aria-hidden="true">&rsaquo;</span></a>
 						<div class="lvd-hero__mobile">
 							<div class="lvd-eyebrow lvd-eyebrow--sand">LEAD Africa Vision Dinner</div>
 							<div class="lvd-hero__h1">An evening of vision.</div>
@@ -248,6 +249,7 @@ function register_form() {
 
 		<div class="lvd-stack lvd-stack--14">
 			<div class="lvd-h3">Your details</div>
+			<p class="lvd-req-note">All fields are required unless marked optional.</p>
 			<div class="lvd-grid lvd-grid--200 lvd-grid--14">
 				<?php
 				echo field( 'first', 'First name', array( 'placeholder' => 'First name', 'autocomplete' => 'given-name' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -382,7 +384,7 @@ function table_page() {
 	<div class="lvd lvd-page lvd-tablepage" data-lvd-table>
 		<div class="lvd-topbar">
 			<a href="https://www.leadcma.org/africa/"><img src="<?php echo esc_url( $img . 'lead-africa-black-red.png' ); ?>" alt="LEAD Africa" class="lvd-topbar__logo"></a>
-			<div class="lvd-topbar__meta">Vision Dinner · <?php echo esc_html( $f['dateLong'] ); ?> · Questions? <a href="tel:+18775323262">1-877-LEADCMA</a></div>
+			<div class="lvd-topbar__meta">Vision Dinner · <?php echo esc_html( $f['dateLong'] ); ?> · Questions? <a href="tel:+18775323262">1-877-LEADCMA</a> · <a href="https://www.leadcma.org/">The LEAD Program <span aria-hidden="true">&rsaquo;</span></a></div>
 		</div>
 
 		<div class="lvd-table-body">
